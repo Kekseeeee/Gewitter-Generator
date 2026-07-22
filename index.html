@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gewitter-Generator</title>
+
+<style>
+body{
+    margin:0;
+    background:#202020;
+    color:#eee;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    background:#2f6b2f;
+    padding:20px;
+    text-align:center;
+}
+
+main{
+    max-width:700px;
+    margin:40px auto;
+    background:#2d2d2d;
+    padding:25px;
+    border-radius:10px;
+}
+
+button{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+#secret{
+    display:none;
+    margin-top:30px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⛈️ Gewitter-Generator 3000</h1>
+<p>Ein völlig wissenschaftliches Werkzeug für Blockwelten.</p>
+</header>
+
+<main>
+<h2>Analyse läuft...</h2>
+
+<p>
+Dieses Experiment berechnet die Wahrscheinlichkeit,
+dass innerhalb der nächsten 30 Sekunden ein legendäres
+Super-Gewitter erscheint.
+</p>
+
+<p id="status">⚡ Lade Wetterdaten...</p>
+
+<div id="secret">
+<h2>Analyse abgeschlossen!</h2>
+<p>Du hast ein extrem seltenes Ereignis entdeckt.</p>
+
+<button onclick="location.href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'">
+🔍 Ergebnis ansehen
+</button>
+</div>
+
+</main>
+
+<script>
+const messages = [
+"☁️ Wolken werden analysiert...",
+"⚡ Blitze werden berechnet...",
+"🌧️ Regenintensität wird simuliert...",
+"🧱 Blockdaten werden überprüft...",
+"✅ Fertig!"
+];
+
+let i = 0;
+
+const interval = setInterval(() => {
+    document.getElementById("status").textContent = messages[i];
+    i++;
+
+    if(i >= messages.length){
+        clearInterval(interval);
+        document.getElementById("secret").style.display = "block";
+    }
+}, 2000);
+</script>
+
+</body>
+</html>
